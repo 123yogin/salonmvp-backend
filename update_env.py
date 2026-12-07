@@ -2,7 +2,9 @@ import os
 
 env_path = '.env'
 key = 'DATABASE_URL'
-value = 'postgresql://neondb_owner:npg_ObATxZhCP0c3@ep-restless-hall-a4tvp8w8-pooler.us-east-1.aws.neon.tech/neondb?sslmode=require'
+value = os.environ.get('NEON_DATABASE_URL')  # set it in your shell; never commit the real URL
+if not value:
+    raise SystemExit('Set NEON_DATABASE_URL first (postgresql://USER:PASSWORD@HOST/DB?sslmode=require)')
 
 lines = []
 if os.path.exists(env_path):
@@ -20,4 +22,4 @@ lines.append(f'{key}={value}\n')
 with open(env_path, 'w') as f:
     f.writelines(lines)
 
-print("Updated .env with Neon DB URL")
+print("Updated .env with the database URL from NEON_DATABASE_URL")
